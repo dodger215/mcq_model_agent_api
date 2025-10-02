@@ -1,4 +1,4 @@
-from fastapi import APIRouter, UploadFile, File, HTTPException
+from fastapi import APIRouter, UploadFile, File, HTTPException, Form
 from model.mcq.generator import generate_mcq_from_text
 from app.service.model import process_file
 from fastapi.responses import JSONResponse
@@ -15,7 +15,7 @@ router = APIRouter()
 @router.post("/question/")
 async def generate_mcqs(
     file: UploadFile = File(...),
-    number: int = File(...)
+    number: int = Form(...)
 ):
     try:
         print(f"📥 Received file: {file.filename}, size: {file.size}, number: {number}")
