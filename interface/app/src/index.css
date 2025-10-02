@@ -1,0 +1,30 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
+
+
+:root {
+  --color-bg: #f4fffb;
+  --color-surface: #e6fbf3;
+  --color-muted: #bdf0dd;
+  --color-primary: #9ee7ce;
+  --color-primary-light: #c2f4e3;
+  --color-primary-dark: #7dd9ba;
+  --color-accent: #a4f0d4;
+  --color-text: #0f3d36;
+  --color-border: #a3d9c4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0a1a1f;
+    --color-surface: #11262e;
+    --color-muted: #35545d;
+    --color-primary: #1f5f73;
+    --color-primary-light: #2f748b;
+    --color-primary-dark: #173c4a;
+    --color-accent: #39788a;
+    --color-text: #e5f6f9;
+    --color-border: #28434f;
+  }
+}
