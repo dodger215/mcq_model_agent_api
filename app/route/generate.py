@@ -16,10 +16,17 @@ router = APIRouter()
 async def generate_mcqs(
     file: UploadFile = File(...),
     number: int = File(...)
-    ):
+):
     try:
+        print(f"📥 Received file: {file.filename}, size: {file.size}, number: {number}")
+        
         text = await process_file(file)
+        print(f"📄 Extracted text length: {len(text)}")
+        
         mcqs = generate_mcq_from_text(text, os.getenv('API_KEY'), number)
+        print(f"✅ Generated {len(mcqs)} questions")
+        
         return JSONResponse({"question": mcqs})
     except Exception as e:
+        print(f"❌ Error: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
